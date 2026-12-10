@@ -1,0 +1,149 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a7e028940e8c546674e6",
+  "position": {
+    "x": 1180,
+    "y": 240,
+    "z": 0,
+    "height": 520,
+    "width": 720,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_etablissement"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "dim_etablissement.region",
+              "nativeQueryRef": "region"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "% Bonne Connectivite 2016"
+                }
+              },
+              "queryRef": "_Mesures.% Bonne Connectivite 2016",
+              "nativeQueryRef": "% Bonne Connectivite 2016"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "% Bonne Connectivite 2017"
+                }
+              },
+              "queryRef": "_Mesures.% Bonne Connectivite 2017",
+              "nativeQueryRef": "% Bonne Connectivite 2017"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Evolution Bonne Connectivite (pts)"
+                }
+              },
+              "queryRef": "_Mesures.Evolution Bonne Connectivite (pts)",
+              "nativeQueryRef": "Evolution Bonne Connectivite (pts)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Tendance Region"
+                }
+              },
+              "queryRef": "_Mesures.Tendance Region",
+              "nativeQueryRef": "Tendance Region"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "Evolution Bonne Connectivite (pts)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Régions qui progressent ou reculent'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

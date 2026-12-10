@@ -1,0 +1,121 @@
+table gold_priorite_etablissement
+	lineageTag: 32e82894-ad5d-4abe-9230-7f01189905a8
+
+	column etablissement_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: deaff277-6e28-490d-982d-6ce61360e8b1
+		summarizeBy: none
+		sourceColumn: etablissement_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_etablissement
+		dataType: string
+		lineageTag: 2fecfe81-6b1c-4b89-84fc-e4120dc5c3a3
+		summarizeBy: none
+		sourceColumn: nom_etablissement
+
+		annotation SummarizationSetBy = Automatic
+
+	column gouvernorat
+		dataType: string
+		lineageTag: aa93ac16-f637-43a9-82ca-5a105ba3f070
+		summarizeBy: none
+		sourceColumn: gouvernorat
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 5d3674a7-6e5c-41f1-adcb-875b0adf8bd3
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_equipes
+		dataType: int64
+		formatString: 0
+		lineageTag: 71e75f83-ceb3-4fa7-b1c6-cac4a54a3aa5
+		summarizeBy: sum
+		sourceColumn: nb_equipes
+
+		annotation SummarizationSetBy = Automatic
+
+	column taux_reussite
+		dataType: double
+		lineageTag: 05e68f02-4c9a-4c19-911e-60da429dd9db
+		summarizeBy: sum
+		sourceColumn: taux_reussite
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column taux_ct_min
+		dataType: double
+		lineageTag: 54e820d5-1080-46e0-aae2-2dd9ce269332
+		summarizeBy: sum
+		sourceColumn: taux_ct_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column competence_la_plus_faible
+		dataType: string
+		lineageTag: 6b212720-3c34-4cd6-bd6b-51cc544f74bd
+		summarizeBy: none
+		sourceColumn: competence_la_plus_faible
+
+		annotation SummarizationSetBy = Automatic
+
+	column etat_connectivite
+		dataType: string
+		lineageTag: 9e1d2f3b-2886-415e-9c0d-3c38854bb030
+		summarizeBy: none
+		sourceColumn: etat_connectivite
+
+		annotation SummarizationSetBy = Automatic
+
+	column indice_priorite
+		dataType: double
+		lineageTag: ff6072fb-69eb-4626-975f-aa9e706bc955
+		summarizeBy: sum
+		sourceColumn: indice_priorite
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rang_priorite
+		dataType: double
+		lineageTag: 243f90ef-b149-44e5-9c98-7c2cc5bcdaf2
+		summarizeBy: sum
+		sourceColumn: rang_priorite
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column classe_priorite
+		dataType: string
+		lineageTag: 7899b1d7-6a8f-4b7f-bd9a-96e67bd44549
+		summarizeBy: none
+		sourceColumn: classe_priorite
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_priorite_etablissement = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\gold_priorite_etablissement.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

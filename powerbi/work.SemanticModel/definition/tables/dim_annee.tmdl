@@ -1,0 +1,59 @@
+table dim_annee
+	lineageTag: 42f78197-3e31-49ce-9055-00a4f5892559
+
+	column annee_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 17468a00-a07b-4f99-8049-402fdbfda06e
+		summarizeBy: none
+		sourceColumn: annee_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: f45dd181-ad60-4f2b-8a26-52557e6e0cc2
+		summarizeBy: sum
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle
+		dataType: string
+		lineageTag: 42464f6b-7cdb-4834-ba99-62f11f00117b
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column a_scores
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 95b6cf12-fe50-478c-be74-77b9828f3959
+		summarizeBy: none
+		sourceColumn: a_scores
+
+		annotation SummarizationSetBy = Automatic
+
+	column a_connectivite
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 21917a96-0648-4ad4-9cc6-2a86d928f392
+		summarizeBy: none
+		sourceColumn: a_connectivite
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_annee = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\dim_annee.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

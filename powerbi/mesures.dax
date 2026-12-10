@@ -1,0 +1,273 @@
+// =====================================================================================
+// Mesures DAX – rapport BEBRAS
+// À créer dans une table vide « _Mesures » (Accueil > Entrer des données > nommer _Mesures).
+// Le dossier d'affichage est indiqué en commentaire au-dessus de chaque groupe.
+// =====================================================================================
+
+// ---------- Dossier : 1 Participation (Profil 1) ----------
+
+Nb Candidats =
+CALCULATE ( SUM ( fact_participation_equipe[nb_candidats] ), fact_participation_equipe[a_participe] = TRUE () )
+
+Nb Candidats Inscrits =
+SUM ( fact_participation_equipe[nb_candidats] )
+
+Nb Equipes =
+CALCULATE ( COUNTROWS ( fact_participation_equipe ), fact_participation_equipe[a_participe] = TRUE () )
+
+Nb Etablissements Participants =
+CALCULATE ( DISTINCTCOUNT ( fact_participation_equipe[etablissement_sk] ), fact_participation_equipe[a_participe] = TRUE () )
+
+Score Moyen Equipe =
+CALCULATE ( AVERAGE ( fact_participation_equipe[score_total] ), fact_participation_equipe[a_participe] = TRUE () )
+
+Score Median Equipe =
+CALCULATE ( MEDIAN ( fact_participation_equipe[score_total] ), fact_participation_equipe[a_participe] = TRUE () )
+
+Score Max Equipe =
+CALCULATE ( MAX ( fact_participation_equipe[score_total] ), fact_participation_equipe[a_participe] = TRUE () )
+
+Score Min Equipe =
+CALCULATE ( MIN ( fact_participation_equipe[score_total] ), fact_participation_equipe[a_participe] = TRUE () )
+
+Score Moyen National =
+CALCULATE ( [Score Moyen Equipe], REMOVEFILTERS ( dim_etablissement ), REMOVEFILTERS ( dim_equipe ) )
+
+Ecart Score vs National =
+IF ( NOT ISBLANK ( [Score Moyen Equipe] ), [Score Moyen Equipe] - [Score Moyen National] )
+
+// Établissements « nécessitant un accompagnement » : sous la moyenne nationale de plus de 10 %
+Nb Etab Sous Moyenne =
+COUNTROWS (
+    FILTER (
+        VALUES ( dim_etablissement[etablissement_sk] ),
+        NOT ISBLANK ( [Score Moyen Equipe] ) && [Score Moyen Equipe] < 0.9 * [Score Moyen National]
+    )
+)
+
+// Pour un visuel « Top N équipes » : filtre du visuel sur Rang Equipe <= 10
+Rang Equipe (desc) =
+IF (
+    HASONEVALUE ( dim_equipe[id_equipe] ),
+    RANKX ( ALLSELECTED ( dim_equipe[id_equipe] ), [Score Moyen Equipe], , DESC, SKIP )
+)
+
+Rang Equipe (asc) =
+IF (
+    HASONEVALUE ( dim_equipe[id_equipe] ),
+    RANKX (
+        FILTER ( ALLSELECTED ( dim_equipe[id_equipe] ), NOT ISBLANK ( [Score Moyen Equipe] ) ),
+        [Score Moyen Equipe], , ASC, SKIP
+    )
+)
+
+// Tableaux Top 10 / Flop 10 : la mesure est vide hors du top, donc la ligne disparaît du tableau
+Score Top 10 =
+IF ( [Rang Equipe (desc)] <= 10, [Score Moyen Equipe] )
+
+Score Flop 10 =
+IF ( [Rang Equipe (asc)] <= 10, [Score Moyen Equipe] )
+
+// Nom de l'établissement d'une équipe sans relation dim_equipe -> dim_etablissement (qui créerait un chemin ambigu)
+Etablissement Equipe =
+LOOKUPVALUE (
+    dim_etablissement[nom_etablissement],
+    dim_etablissement[etablissement_sk], SELECTEDVALUE ( dim_equipe[etablissement_sk] )
+)
+
+// Nom affiché seulement pour les équipes du top / flop (sinon toutes les équipes apparaîtraient)
+Etablissement Top 10 =
+IF ( NOT ISBLANK ( [Score Top 10] ), [Etablissement Equipe] )
+
+Etablissement Flop 10 =
+IF ( NOT ISBLANK ( [Score Flop 10] ), [Etablissement Equipe] )
+
+// ---------- Dossier : 2 Exercices (Profil 3) ----------
+
+Score Moyen Exercice =
+AVERAGE ( fact_resultat_task[score] )
+
+Taux Reussite =
+DIVIDE ( SUM ( fact_resultat_task[score] ), SUM ( fact_resultat_task[score_max] ) )
+
+Taux Reussite National =
+CALCULATE ( [Taux Reussite], REMOVEFILTERS ( dim_etablissement ), REMOVEFILTERS ( dim_equipe ) )
+
+Ecart Reussite vs National (pts) =
+IF ( NOT ISBLANK ( [Taux Reussite] ), 100 * ( [Taux Reussite] - [Taux Reussite National] ) )
+
+% Reussite Totale =
+AVERAGE ( fact_resultat_task[est_reussite_totale] )
+
+% Echec =
+AVERAGE ( fact_resultat_task[est_echec] )
+
+// Difficulté = 1 - taux de réussite (plus lisible pour l'expert pédagogique)
+Indice Difficulte =
+IF ( NOT ISBLANK ( [Taux Reussite] ), 1 - [Taux Reussite] )
+
+// Établissement en difficulté sur l'exercice sélectionné : 15 pts sous le national
+Etab En Difficulte =
+VAR e = [Ecart Reussite vs National (pts)]
+RETURN IF ( NOT ISBLANK ( e ), IF ( e <= -15, 1, 0 ) )
+
+// ---------- Dossier : 3 Competences CT / SR ----------
+
+Taux Maitrise =
+DIVIDE ( SUM ( fact_competence[points_obtenus] ), SUM ( fact_competence[points_possibles] ) )
+
+Taux Maitrise National =
+CALCULATE ( [Taux Maitrise], REMOVEFILTERS ( dim_etablissement ), REMOVEFILTERS ( dim_equipe ) )
+
+Ecart Maitrise vs National (pts) =
+IF ( NOT ISBLANK ( [Taux Maitrise] ), 100 * ( [Taux Maitrise] - [Taux Maitrise National] ) )
+
+Rang Competence (1 = moins maitrisee) =
+IF (
+    HASONEVALUE ( dim_competence[competence] ),
+    RANKX ( ALLSELECTED ( dim_competence[competence] ), [Taux Maitrise], , ASC, DENSE )
+)
+
+// À renforcer : maîtrise < 45 % OU 5 pts sous la moyenne nationale de la compétence
+Competence A Renforcer =
+IF (
+    NOT ISBLANK ( [Taux Maitrise] ),
+    IF ( [Taux Maitrise] < 0.45 || [Ecart Maitrise vs National (pts)] <= -5, "À renforcer", "OK" )
+)
+
+// Classe de priorité de l'établissement choisi (carte de la page P2)
+Classe Priorite Etab =
+SELECTEDVALUE ( gold_priorite_etablissement[classe_priorite], "—" )
+
+// Groupe K-Means de l'établissement choisi (carte de la page P2)
+Groupe Cluster Etab =
+SELECTEDVALUE ( gold_cluster_etablissement[libelle_cluster], "—" )
+
+Nb Etab Profil Desequilibre =
+CALCULATE ( COUNTROWS ( gold_profil_etablissement ), gold_profil_etablissement[profil_desequilibre] = TRUE () )
+
+// ---------- Dossier : 4 Etablissements similaires (Profil 2) ----------
+// « Similaires » = même type d'établissement ET même zone (rurale/urbaine), hors établissement sélectionné
+
+Score Moyen Etab Similaires =
+VAR _type = SELECTEDVALUE ( dim_etablissement[type_etablissement] )
+VAR _zone = SELECTEDVALUE ( dim_etablissement[zone] )
+VAR _self = SELECTEDVALUE ( dim_etablissement[etablissement_sk] )
+RETURN
+    CALCULATE (
+        [Score Moyen Equipe],
+        REMOVEFILTERS ( dim_etablissement ),
+        dim_etablissement[type_etablissement] = _type,
+        dim_etablissement[zone] = _zone,
+        dim_etablissement[etablissement_sk] <> _self
+    )
+
+Taux Maitrise Etab Similaires =
+VAR _type = SELECTEDVALUE ( dim_etablissement[type_etablissement] )
+VAR _zone = SELECTEDVALUE ( dim_etablissement[zone] )
+VAR _self = SELECTEDVALUE ( dim_etablissement[etablissement_sk] )
+RETURN
+    CALCULATE (
+        [Taux Maitrise],
+        REMOVEFILTERS ( dim_etablissement ),
+        dim_etablissement[type_etablissement] = _type,
+        dim_etablissement[zone] = _zone,
+        dim_etablissement[etablissement_sk] <> _self
+    )
+
+Ecart vs Similaires (pts) =
+IF ( NOT ISBLANK ( [Taux Maitrise] ), 100 * ( [Taux Maitrise] - [Taux Maitrise Etab Similaires] ) )
+
+// ---------- Dossier : 5 Connectivite (Profil 4) ----------
+// fact_connectivite = 1 ligne par établissement et par année de relevé : filtrer l'année (segment dim_annee)
+// pour éviter de compter deux fois les 9 établissements relevés en 2016 ET 2017.
+
+Nb Etab Releves =
+DISTINCTCOUNT ( fact_connectivite[etablissement_sk] )
+
+Nb Etab Connectes =
+CALCULATE ( DISTINCTCOUNT ( fact_connectivite[etablissement_sk] ), fact_connectivite[est_connecte] = 1 )
+
+Nb Etab Non Connectes =
+CALCULATE ( DISTINCTCOUNT ( fact_connectivite[etablissement_sk] ), fact_connectivite[est_non_connecte] = 1 )
+
+Nb Etab Connexion Inconnue =
+[Nb Etab Releves] - [Nb Etab Connectes] - [Nb Etab Non Connectes]
+
+% Bonne Connectivite =
+AVERAGE ( fact_connectivite[est_bonne_connectivite] )
+
+% Couverture 4G =
+AVERAGE ( fact_connectivite[a_4g] )
+
+Nb Etab Faible Connectivite =
+CALCULATE ( DISTINCTCOUNT ( fact_connectivite[etablissement_sk] ), fact_connectivite[est_bonne_connectivite] = 0 )
+
+// Écart de performance entre établissements bien et mal connectés (dernier état connu, dim_etablissement)
+Score Moyen Bonne Connectivite =
+CALCULATE ( [Score Moyen Equipe], dim_etablissement[etat_connectivite] = "Bonne" )
+
+Score Moyen Mauvaise Connectivite =
+CALCULATE ( [Score Moyen Equipe], dim_etablissement[etat_connectivite] = "Mauvaise" )
+
+Ecart Score Bonne vs Mauvaise =
+[Score Moyen Bonne Connectivite] - [Score Moyen Mauvaise Connectivite]
+
+// ---------- Dossier : 6 Comparaison temporelle ----------
+
+% Bonne Connectivite 2016 =
+CALCULATE ( [% Bonne Connectivite], dim_annee[annee] = 2016 )
+
+% Bonne Connectivite 2017 =
+CALCULATE ( [% Bonne Connectivite], dim_annee[annee] = 2017 )
+
+Evolution Bonne Connectivite (pts) =
+IF (
+    NOT ISBLANK ( [% Bonne Connectivite 2016] ) && NOT ISBLANK ( [% Bonne Connectivite 2017] ),
+    100 * ( [% Bonne Connectivite 2017] - [% Bonne Connectivite 2016] )
+)
+
+% Couverture 4G 2016 =
+CALCULATE ( [% Couverture 4G], dim_annee[annee] = 2016 )
+
+% Couverture 4G 2017 =
+CALCULATE ( [% Couverture 4G], dim_annee[annee] = 2017 )
+
+Tendance Region =
+VAR d = [Evolution Bonne Connectivite (pts)]
+RETURN SWITCH ( TRUE (), ISBLANK ( d ), "Non comparable", d > 0, "▲ Progresse", d < 0, "▼ Recule", "= Stable" )
+
+// Établissements suivis les deux années (base honnête de comparaison)
+Nb Etab Suivis 2 Annees =
+COUNTROWS (
+    FILTER (
+        VALUES ( fact_connectivite[etablissement_sk] ),
+        CALCULATE ( DISTINCTCOUNT ( fact_connectivite[annee_sk] ), REMOVEFILTERS ( dim_annee ) ) = 2
+    )
+)
+
+// ---------- Dossier : 7 Priorites et segmentation (extensions 2 et 3) ----------
+
+Indice Priorite Moyen =
+AVERAGE ( gold_priorite_etablissement[indice_priorite] )
+
+Nb Etab Classes =
+COUNTROWS ( gold_priorite_etablissement )
+
+// Déséquilibre du profil de compétences (écart-type / moyenne des 9 taux CT)
+Coef Variation CT =
+AVERAGE ( gold_profil_etablissement[coef_variation_ct] )
+
+Nb Etab Priorite Haute =
+CALCULATE ( COUNTROWS ( gold_priorite_etablissement ), gold_priorite_etablissement[classe_priorite] = "1 - Haute" )
+
+// ---------- Dossier : 8 Qualite des donnees ----------
+
+Nb Regles Qualite =
+COUNTROWS ( gold_qualite_controles )
+
+Nb Regles KO =
+CALCULATE ( COUNTROWS ( gold_qualite_controles ), gold_qualite_controles[statut] = "KO" ) + 0
+
+% Regles OK =
+DIVIDE ( [Nb Regles Qualite] - [Nb Regles KO], [Nb Regles Qualite] )

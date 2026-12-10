@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "14e4734ec8f14e52bc0c",
+  "position": {
+    "x": 20,
+    "y": 100,
+    "z": 0,
+    "height": 960,
+    "width": 1100,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_priorite_etablissement"
+                    }
+                  },
+                  "Property": "rang_priorite"
+                }
+              },
+              "queryRef": "gold_priorite_etablissement.rang_priorite",
+              "nativeQueryRef": "rang_priorite"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_priorite_etablissement"
+                    }
+                  },
+                  "Property": "nom_etablissement"
+                }
+              },
+              "queryRef": "gold_priorite_etablissement.nom_etablissement",
+              "nativeQueryRef": "nom_etablissement"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_priorite_etablissement"
+                    }
+                  },
+                  "Property": "gouvernorat"
+                }
+              },
+              "queryRef": "gold_priorite_etablissement.gouvernorat",
+              "nativeQueryRef": "gouvernorat"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_priorite_etablissement"
+                    }
+                  },
+                  "Property": "classe_priorite"
+                }
+              },
+              "queryRef": "gold_priorite_etablissement.classe_priorite",
+              "nativeQueryRef": "classe_priorite"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_priorite_etablissement"
+                    }
+                  },
+                  "Property": "indice_priorite"
+                }
+              },
+              "queryRef": "gold_priorite_etablissement.indice_priorite",
+              "nativeQueryRef": "indice_priorite"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_priorite_etablissement"
+                    }
+                  },
+                  "Property": "competence_la_plus_faible"
+                }
+              },
+              "queryRef": "gold_priorite_etablissement.competence_la_plus_faible",
+              "nativeQueryRef": "competence_la_plus_faible"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_priorite_etablissement"
+                    }
+                  },
+                  "Property": "etat_connectivite"
+                }
+              },
+              "queryRef": "gold_priorite_etablissement.etat_connectivite",
+              "nativeQueryRef": "etat_connectivite"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold_priorite_etablissement"
+                  }
+                },
+                "Property": "indice_priorite"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Établissements classés par priorité (les non classés sont en bas)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

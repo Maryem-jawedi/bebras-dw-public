@@ -1,0 +1,149 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9e64c95afa20e974c897",
+  "position": {
+    "x": 1140,
+    "y": 240,
+    "z": 0,
+    "height": 820,
+    "width": 760,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_competence"
+                    }
+                  },
+                  "Property": "competence"
+                }
+              },
+              "queryRef": "dim_competence.competence",
+              "nativeQueryRef": "competence"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Taux Maitrise"
+                }
+              },
+              "queryRef": "_Mesures.Taux Maitrise",
+              "nativeQueryRef": "Taux Maitrise"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Ecart vs Similaires (pts)"
+                }
+              },
+              "queryRef": "_Mesures.Ecart vs Similaires (pts)",
+              "nativeQueryRef": "Ecart vs Similaires (pts)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Ecart Maitrise vs National (pts)"
+                }
+              },
+              "queryRef": "_Mesures.Ecart Maitrise vs National (pts)",
+              "nativeQueryRef": "Ecart Maitrise vs National (pts)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Competence A Renforcer"
+                }
+              },
+              "queryRef": "_Mesures.Competence A Renforcer",
+              "nativeQueryRef": "Competence A Renforcer"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "Ecart vs Similaires (pts)"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Compétences à renforcer'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

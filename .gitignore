@@ -1,0 +1,25 @@
+local_out/
+solutions/
+.venv/
+__pycache__/
+*.pyc
+spark-warehouse/
+metastore_db/
+derby.log
+~$*
+*.pbix.bak
+.ipynb_checkpoints/
+
+
+# Power BI : cache et réglages locaux (le projet .pbip est versionné, pas le .pbix binaire)
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+powerbi/*.pbix
+rendu/
+
+# Données sources et tables générées : non publiées
+data/fichier_merged.csv
+data/Score_par_competenceFinal.csv
+data/df_couverture.csv
+powerbi/data/
+docs/Projet-BI-*.pdf

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2d59e31aca2c196139d6",
+  "position": {
+    "x": 1160,
+    "y": 100,
+    "z": 0,
+    "height": 120,
+    "width": 360,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "% Couverture 4G 2017"
+                }
+              },
+              "queryRef": "_Mesures.% Couverture 4G 2017",
+              "nativeQueryRef": "% Couverture 4G 2017"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

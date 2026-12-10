@@ -1,0 +1,79 @@
+relationship 864177d5-d708-473d-8af7-a8d5e49b52ce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gold_qualite_controles.controle_le
+	toColumn: LocalDateTable_e0468e96-bc30-46fa-a3e6-8ef7a0c47c10.Date
+
+relationship rel_participation_etab
+	fromColumn: fact_participation_equipe.etablissement_sk
+	toColumn: dim_etablissement.etablissement_sk
+
+relationship rel_resultat_etab
+	fromColumn: fact_resultat_task.etablissement_sk
+	toColumn: dim_etablissement.etablissement_sk
+
+relationship rel_competence_etab
+	fromColumn: fact_competence.etablissement_sk
+	toColumn: dim_etablissement.etablissement_sk
+
+relationship rel_connectivite_etab
+	fromColumn: fact_connectivite.etablissement_sk
+	toColumn: dim_etablissement.etablissement_sk
+
+relationship rel_participation_annee
+	fromColumn: fact_participation_equipe.annee_sk
+	toColumn: dim_annee.annee_sk
+
+relationship rel_resultat_annee
+	fromColumn: fact_resultat_task.annee_sk
+	toColumn: dim_annee.annee_sk
+
+relationship rel_competence_annee
+	fromColumn: fact_competence.annee_sk
+	toColumn: dim_annee.annee_sk
+
+relationship rel_connectivite_annee
+	fromColumn: fact_connectivite.annee_sk
+	toColumn: dim_annee.annee_sk
+
+relationship rel_participation_equipe
+	fromColumn: fact_participation_equipe.equipe_sk
+	toColumn: dim_equipe.equipe_sk
+
+relationship rel_resultat_equipe
+	fromColumn: fact_resultat_task.equipe_sk
+	toColumn: dim_equipe.equipe_sk
+
+relationship rel_competence_equipe
+	fromColumn: fact_competence.equipe_sk
+	toColumn: dim_equipe.equipe_sk
+
+relationship rel_resultat_task
+	fromColumn: fact_resultat_task.task_sk
+	toColumn: dim_task.task_sk
+
+relationship rel_competence_task
+	fromColumn: fact_competence.task_sk
+	toColumn: dim_task.task_sk
+
+relationship rel_competence_competence
+	fromColumn: fact_competence.competence_sk
+	toColumn: dim_competence.competence_sk
+
+relationship rel_candidat_equipe
+	fromColumn: dim_candidat.equipe_sk
+	toColumn: dim_equipe.equipe_sk
+
+relationship rel_profil_etab
+	fromColumn: gold_profil_etablissement.etablissement_sk
+	toColumn: dim_etablissement.etablissement_sk
+
+relationship rel_priorite_etab
+	crossFilteringBehavior: bothDirections
+	fromColumn: gold_priorite_etablissement.etablissement_sk
+	toColumn: dim_etablissement.etablissement_sk
+
+relationship rel_cluster_etab
+	crossFilteringBehavior: bothDirections
+	fromColumn: gold_cluster_etablissement.etablissement_sk
+	toColumn: dim_etablissement.etablissement_sk
+

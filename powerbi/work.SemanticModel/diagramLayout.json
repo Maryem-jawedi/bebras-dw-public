@@ -1,0 +1,216 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 977.4592991358121,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2152.941372820655,
+            "y": 450.14569782035574
+          },
+          "nodeIndex": "dim_annee",
+          "nodeLineageTag": "42f78197-3e31-49ce-9055-00a4f5892559",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2436.941372820655,
+            "y": 498.14569782035574
+          },
+          "nodeIndex": "dim_etablissement",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 393.68844372823048,
+            "y": -50
+          },
+          "nodeIndex": "dim_candidat",
+          "nodeLineageTag": "9d1cdcdd-cb94-4952-bf04-8221b49cb80d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 131.75266283495949,
+            "y": 227.17840379117411
+          },
+          "nodeIndex": "dim_competence",
+          "nodeLineageTag": "5668d10f-bc7e-47fc-9308-1af9e3c5ae92",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 461.62016161258174,
+            "y": 227.33857863947219
+          },
+          "nodeIndex": "dim_equipe",
+          "nodeLineageTag": "70ba7910-d82a-4bc7-a338-e94cc6754cf9",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 274.05913202096735,
+            "y": 826.29139564071147
+          },
+          "nodeIndex": "dim_task",
+          "nodeLineageTag": "9443e042-9c42-42ec-914e-141830290fca",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 525.25570790101278
+          },
+          "nodeIndex": "fact_competence",
+          "nodeLineageTag": "8b1d239f-ab8a-4018-a92a-1a7e9a45cf47",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1634.941372820655,
+            "y": 400.14569782035574
+          },
+          "nodeIndex": "fact_connectivite",
+          "nodeLineageTag": "21b3f2d4-229b-4421-9158-1cdd5d69603b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 748.13211497023576,
+            "y": 222.92792190350315
+          },
+          "nodeIndex": "fact_participation_equipe",
+          "nodeLineageTag": "a2ab920d-0091-47f9-93a8-0bccb6e3111e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 561.06110128761634,
+            "y": 576.89245590430664
+          },
+          "nodeIndex": "fact_resultat_task",
+          "nodeLineageTag": "b4ccd37e-d793-40da-8d0d-7fef4ca6569e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1116.8030571504983,
+            "y": 525.22847360184164
+          },
+          "nodeIndex": "gold_priorite_etablissement",
+          "nodeLineageTag": "32e82894-ad5d-4abe-9230-7f01189905a8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1032.1321149702358,
+            "y": 175.06292203886994
+          },
+          "nodeIndex": "gold_profil_etablissement",
+          "nodeLineageTag": "2508e895-bb63-4246-87f6-fa8a41ebebc3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1400.941372820655,
+            "y": 315.78781109770432
+          },
+          "nodeIndex": "gold_profil_region",
+          "nodeLineageTag": "b9122e9a-a6a8-4666-a1b2-69c998907ca8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1918.941372820655,
+            "y": 426.14569782035574
+          },
+          "nodeIndex": "gold_qualite_controles",
+          "nodeLineageTag": "6f9918a7-b610-4e26-a620-90df9f854664",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2670.941372820655,
+            "y": 400.14569782035574
+          },
+          "nodeIndex": "_Mesures",
+          "nodeLineageTag": "cad2331c-2da4-5539-8250-36b44987c07d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 79.553182037699827,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

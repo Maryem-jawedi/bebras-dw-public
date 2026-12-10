@@ -1,0 +1,89 @@
+table fact_resultat_task
+	lineageTag: b4ccd37e-d793-40da-8d0d-7fef4ca6569e
+
+	column equipe_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fb1c884-b1f9-4c83-9dd8-138cf91bf36b
+		summarizeBy: sum
+		sourceColumn: equipe_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 64493989-b90a-4053-8d89-54a05c09ef51
+		summarizeBy: none
+		sourceColumn: task_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column etablissement_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: f8c7d80d-a537-4cc1-a16d-c5022a7e2abe
+		summarizeBy: none
+		sourceColumn: etablissement_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column annee_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 680f39dd-0f5e-4cf0-8cd5-cd035cb52e7e
+		summarizeBy: none
+		sourceColumn: annee_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column score
+		dataType: double
+		lineageTag: 6f87c81e-8054-43e3-9f58-2092cf6866ce
+		summarizeBy: sum
+		sourceColumn: score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_max
+		dataType: double
+		lineageTag: 7c2b0557-64b5-407e-908c-3bacea5f62e2
+		summarizeBy: sum
+		sourceColumn: score_max
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column est_reussite_totale
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a103e88-86b0-41fd-afaa-47cabd2c0c81
+		summarizeBy: sum
+		sourceColumn: est_reussite_totale
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_echec
+		dataType: int64
+		formatString: 0
+		lineageTag: 4007a7e6-24fa-46c6-996d-1603ea6d4cec
+		summarizeBy: sum
+		sourceColumn: est_echec
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_resultat_task = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\fact_resultat_task.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

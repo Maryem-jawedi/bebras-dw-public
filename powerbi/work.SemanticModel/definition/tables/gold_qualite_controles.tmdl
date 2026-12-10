@@ -1,0 +1,77 @@
+table gold_qualite_controles
+	lineageTag: 6f9918a7-b610-4e26-a620-90df9f854664
+
+	column regle
+		dataType: string
+		lineageTag: 3eaac5e7-aa5e-44a3-afb4-125ae610b307
+		summarizeBy: none
+		sourceColumn: regle
+
+		annotation SummarizationSetBy = Automatic
+
+	column table_cible
+		dataType: string
+		lineageTag: 5a752b3c-1c5a-4f13-b6b5-1171a4811066
+		summarizeBy: none
+		sourceColumn: table_cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column statut
+		dataType: string
+		lineageTag: 4759bedd-8e98-4963-bf3e-c6bcbb4dd2e9
+		summarizeBy: none
+		sourceColumn: statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column valeur
+		dataType: string
+		lineageTag: 16c23a3f-53dd-4298-9dea-95d80bf8304e
+		summarizeBy: none
+		sourceColumn: valeur
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail
+		dataType: string
+		lineageTag: 1a414a8a-c283-4358-9212-4a0d9e9848e7
+		summarizeBy: none
+		sourceColumn: detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column notebook
+		dataType: string
+		lineageTag: 83a92393-bfc0-455f-bcc7-d81bbe9de139
+		summarizeBy: none
+		sourceColumn: notebook
+
+		annotation SummarizationSetBy = Automatic
+
+	column controle_le
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a6f1eed1-82f6-4dc5-82b4-ec8e0d40cbb7
+		summarizeBy: none
+		sourceColumn: controle_le
+
+		variation Variation
+			isDefault
+			relationship: 864177d5-d708-473d-8af7-a8d5e49b52ce
+			defaultHierarchy: LocalDateTable_e0468e96-bc30-46fa-a3e6-8ef7a0c47c10.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_qualite_controles = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\gold_qualite_controles.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

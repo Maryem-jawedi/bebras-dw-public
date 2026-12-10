@@ -1,0 +1,33 @@
+table gold_cluster_etablissement
+	lineageTag: 7c1e0d52-3b8a-4f1e-9a51-cb0c1a5e0001
+
+	column etablissement_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7c1e0d52-3b8a-4f1e-9a51-cb0c1a5e0002
+		summarizeBy: none
+		sourceColumn: etablissement_sk
+
+	column cluster
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c1e0d52-3b8a-4f1e-9a51-cb0c1a5e0003
+		summarizeBy: none
+		sourceColumn: cluster
+
+	column libelle_cluster
+		dataType: string
+		lineageTag: 7c1e0d52-3b8a-4f1e-9a51-cb0c1a5e0004
+		summarizeBy: none
+		sourceColumn: libelle_cluster
+
+	partition gold_cluster_etablissement = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\gold_cluster_etablissement.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

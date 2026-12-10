@@ -1,0 +1,94 @@
+table dim_equipe
+	lineageTag: 70ba7910-d82a-4bc7-a338-e94cc6754cf9
+
+	column equipe_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: ce4416ed-7996-4887-9842-9b87d5bee312
+		summarizeBy: sum
+		sourceColumn: equipe_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_equipe
+		dataType: string
+		lineageTag: b0f633d5-780a-4144-bb47-0e7133094556
+		summarizeBy: none
+		sourceColumn: id_equipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_equipe
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c926047-6b07-48f3-86a2-3d85e1b39884
+		summarizeBy: sum
+		sourceColumn: num_equipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_membres
+		dataType: int64
+		formatString: 0
+		lineageTag: 78e2ddf3-1c37-4203-a9e1-1f0708ba1b0f
+		summarizeBy: sum
+		sourceColumn: nombre_membres
+
+		annotation SummarizationSetBy = Automatic
+
+	column taille_equipe
+		dataType: string
+		lineageTag: 4b602593-947b-432c-ac45-53d75876ca7e
+		summarizeBy: none
+		sourceColumn: taille_equipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column etablissement_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 5539a8a7-dfad-4255-8347-9df35065bef3
+		summarizeBy: none
+		sourceColumn: etablissement_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column a_participe
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b97521a3-a1fd-446a-b307-aeb7fd68d5c7
+		summarizeBy: none
+		sourceColumn: a_participe
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_tronque
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 35e82ff5-c0d6-426e-94f3-56df2f9c66b2
+		summarizeBy: none
+		sourceColumn: id_tronque
+
+		annotation SummarizationSetBy = Automatic
+
+	column ecart_total_signale
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 59130edd-fd76-4252-95ad-b19afb28c980
+		summarizeBy: none
+		sourceColumn: ecart_total_signale
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_equipe = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\dim_equipe.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

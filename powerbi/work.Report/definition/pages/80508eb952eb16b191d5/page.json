@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "80508eb952eb16b191d5",
+  "displayName": "P8 - Qualite des donnees",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

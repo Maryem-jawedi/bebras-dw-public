@@ -1,0 +1,70 @@
+table dim_task
+	lineageTag: 9443e042-9c42-42ec-914e-141830290fca
+
+	column task_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: e9c8489e-6710-41fc-a641-3ef2cc887aa7
+		summarizeBy: none
+		sourceColumn: task_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column exercice
+		dataType: string
+		lineageTag: b6f50381-c664-4271-a264-90390b9e1b8d
+		summarizeBy: none
+		sourceColumn: exercice
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_max_reference
+		dataType: double
+		lineageTag: e88bedd8-4fc3-45fb-855e-c5aa43119964
+		summarizeBy: sum
+		sourceColumn: score_max_reference
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_max_observe
+		dataType: double
+		lineageTag: 07f7b815-c674-4d1a-8d90-dac4dcdc3725
+		summarizeBy: sum
+		sourceColumn: score_max_observe
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nb_competences
+		dataType: int64
+		formatString: 0
+		lineageTag: 4facddc8-f67a-425e-8f48-2ccad51b08b9
+		summarizeBy: sum
+		sourceColumn: nb_competences
+
+		annotation SummarizationSetBy = Automatic
+
+	column a_competences
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 82060e9f-c634-4889-9626-d7992e661bc7
+		summarizeBy: none
+		sourceColumn: a_competences
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_task = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\dim_task.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

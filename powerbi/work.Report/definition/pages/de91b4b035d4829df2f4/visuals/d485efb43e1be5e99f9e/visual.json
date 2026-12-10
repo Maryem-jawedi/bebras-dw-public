@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d485efb43e1be5e99f9e",
+  "position": {
+    "x": 968,
+    "y": 100,
+    "z": 0,
+    "height": 120,
+    "width": 296,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "% Bonne Connectivite"
+                }
+              },
+              "queryRef": "_Mesures.% Bonne Connectivite",
+              "nativeQueryRef": "% Bonne Connectivite"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

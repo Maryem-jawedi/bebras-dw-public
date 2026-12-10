@@ -1,0 +1,124 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b920437048df8b8a18ce",
+  "position": {
+    "x": 960,
+    "y": 590,
+    "z": 0,
+    "height": 470,
+    "width": 460,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_profil_etablissement"
+                    }
+                  },
+                  "Property": "nom_etablissement"
+                }
+              },
+              "queryRef": "gold_profil_etablissement.nom_etablissement",
+              "nativeQueryRef": "nom_etablissement"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold_profil_etablissement"
+                        }
+                      },
+                      "Property": "indice_ct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold_profil_etablissement.indice_ct)",
+              "nativeQueryRef": "Somme de indice_ct"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold_profil_etablissement"
+                        }
+                      },
+                      "Property": "indice_sr"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold_profil_etablissement.indice_sr)",
+              "nativeQueryRef": "Somme de indice_sr"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_profil_etablissement"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "gold_profil_etablissement.region",
+              "nativeQueryRef": "region"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Extension 1 : indice CT vs indice SR'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

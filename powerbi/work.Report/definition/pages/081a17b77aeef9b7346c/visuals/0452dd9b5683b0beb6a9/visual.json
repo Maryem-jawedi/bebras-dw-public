@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0452dd9b5683b0beb6a9",
+  "position": {
+    "x": 1540,
+    "y": 100,
+    "z": 0,
+    "height": 120,
+    "width": 360,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Nb Etab Suivis 2 Annees"
+                }
+              },
+              "queryRef": "_Mesures.Nb Etab Suivis 2 Annees",
+              "nativeQueryRef": "Nb Etab Suivis 2 Annees"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

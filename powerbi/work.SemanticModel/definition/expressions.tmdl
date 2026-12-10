@@ -1,0 +1,7 @@
+expression DossierGold = "C:\Users\minou\Desktop\3eme année\Buisness Intelligence\Projet\powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a6ceae7a-58b5-45bd-b33f-0fc5b15028bc
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

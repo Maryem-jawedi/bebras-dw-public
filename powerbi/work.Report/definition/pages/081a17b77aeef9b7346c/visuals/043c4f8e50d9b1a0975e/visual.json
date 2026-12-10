@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "043c4f8e50d9b1a0975e",
+  "position": {
+    "x": 20,
+    "y": 240,
+    "z": 0,
+    "height": 520,
+    "width": 1140,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_etablissement"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "dim_etablissement.region",
+              "nativeQueryRef": "region"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "% Bonne Connectivite 2016"
+                }
+              },
+              "queryRef": "_Mesures.% Bonne Connectivite 2016",
+              "nativeQueryRef": "% Bonne Connectivite 2016"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "% Bonne Connectivite 2017"
+                }
+              },
+              "queryRef": "_Mesures.% Bonne Connectivite 2017",
+              "nativeQueryRef": "% Bonne Connectivite 2017"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Part d''établissements bien connectés par région, 2016 vs 2017'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

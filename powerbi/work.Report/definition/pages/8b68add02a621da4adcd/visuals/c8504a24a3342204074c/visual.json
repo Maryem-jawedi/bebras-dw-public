@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c8504a24a3342204074c",
+  "position": {
+    "x": 1140,
+    "y": 520,
+    "z": 0,
+    "height": 540,
+    "width": 760,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_etablissement"
+                    }
+                  },
+                  "Property": "nom_etablissement"
+                }
+              },
+              "queryRef": "dim_etablissement.nom_etablissement",
+              "nativeQueryRef": "nom_etablissement"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Taux Reussite"
+                }
+              },
+              "queryRef": "_Mesures.Taux Reussite",
+              "nativeQueryRef": "Taux Reussite"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Coef Variation CT"
+                }
+              },
+              "queryRef": "_Mesures.Coef Variation CT",
+              "nativeQueryRef": "Coef Variation CT"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_cluster_etablissement"
+                    }
+                  },
+                  "Property": "libelle_cluster"
+                }
+              },
+              "queryRef": "gold_cluster_etablissement.libelle_cluster",
+              "nativeQueryRef": "libelle_cluster"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segmentation K-Means : réussite × déséquilibre des compétences'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

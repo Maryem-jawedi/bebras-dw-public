@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d20a911ebc66f804a33a",
+  "position": {
+    "x": 600,
+    "y": 240,
+    "z": 0,
+    "height": 820,
+    "width": 1300,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_qualite_controles"
+                    }
+                  },
+                  "Property": "notebook"
+                }
+              },
+              "queryRef": "gold_qualite_controles.notebook",
+              "nativeQueryRef": "notebook"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_qualite_controles"
+                    }
+                  },
+                  "Property": "regle"
+                }
+              },
+              "queryRef": "gold_qualite_controles.regle",
+              "nativeQueryRef": "regle"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_qualite_controles"
+                    }
+                  },
+                  "Property": "table_cible"
+                }
+              },
+              "queryRef": "gold_qualite_controles.table_cible",
+              "nativeQueryRef": "table_cible"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_qualite_controles"
+                    }
+                  },
+                  "Property": "statut"
+                }
+              },
+              "queryRef": "gold_qualite_controles.statut",
+              "nativeQueryRef": "statut"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_qualite_controles"
+                    }
+                  },
+                  "Property": "valeur"
+                }
+              },
+              "queryRef": "gold_qualite_controles.valeur",
+              "nativeQueryRef": "valeur"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_qualite_controles"
+                    }
+                  },
+                  "Property": "detail"
+                }
+              },
+              "queryRef": "gold_qualite_controles.detail",
+              "nativeQueryRef": "detail"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold_qualite_controles"
+                  }
+                },
+                "Property": "notebook"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail des contrôles'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

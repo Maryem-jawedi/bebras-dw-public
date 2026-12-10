@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4cf2b41c0c8774eab7e6",
+  "position": {
+    "x": 336,
+    "y": 100,
+    "z": 0,
+    "height": 120,
+    "width": 296,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Score Moyen Etab Similaires"
+                }
+              },
+              "queryRef": "_Mesures.Score Moyen Etab Similaires",
+              "nativeQueryRef": "Score Moyen Etab Similaires"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

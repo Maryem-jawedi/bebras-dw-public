@@ -1,0 +1,17 @@
+alias_cle,canonique_cle,gouvernorat,source,score_similarite,justification
+les petits genies,les petits genies de la tunisie,Ben Arous,scores->couverture,71,nom abrégé - même gouvernorat - validé manuellement
+college chebbi hammemet,college chebbi hammamet,Nabeul,couverture,96,faute de frappe (2016 vs 2017)
+college pilote monastir,college pilote de monastir,Monastir,couverture,94,variante de nom (2016 vs 2017)
+college pilote sfax,college pilote de sfax,Sfax,couverture,93,variante de nom (2016 vs 2017)
+college habib chaabouni,college habib chaabouni sfax,Sfax,couverture,90,ville ajoutée au nom (2016 vs 2017)
+college habib bourguiba,college hbib bourguiba sfax,Sfax,couverture,88,variante de nom (2016 vs 2017)
+college ibn khouldoun,college ibn khaldoun,Tozeur,couverture,93,faute de frappe - doublon 2017
+college taher hadded nabeul,college taher hadded,Nabeul,couverture,85,ville ajoutée au nom - doublon 2017
+ep ksar hellal,e p ksar hellal,Monastir,couverture,90,ponctuation - doublon 2017
+ecole prepatratoire ibn khaldoun4,ecole preparatoire ibn khaldoun 4,Tunis,scores+couverture,94,faute de frappe - doublon 2017
+ecole preparatoire mustapha khraef jendouba,ecole preparatoire mustapha khraef,Jendouba,couverture,88,ville ajoutée au nom - doublon 2017
+ecole primaire 2 mars1934 menzel chaker,ecole primaire 2 mars 1934 menzel chaker,Sfax,couverture,89,espace manquant - doublon 2017
+ecole primaire 2 mars elmourouj1,ecole primaire 2 mars 34 elmourouj1,Ben Arous,couverture,96,variante de nom - doublon 2016
+ecole primaire 2 mars34 mourouj1,ecole primaire 2 mars 34 elmourouj1,Ben Arous,couverture,91,variante de nom (2016 vs 2017)
+ecole primaire2 mars 34 mourouj1,ecole primaire 2 mars 34 elmourouj1,Ben Arous,couverture,91,variante de nom (2016 vs 2017)
+lycee menzel jmil,lycee menzel jemil,Bizerte,couverture,97,faute de frappe (2016 vs 2017)

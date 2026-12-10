@@ -1,0 +1,110 @@
+table fact_connectivite
+	lineageTag: 21b3f2d4-229b-4421-9158-1cdd5d69603b
+
+	column etablissement_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: ffe9b9d5-ce97-4382-bb7f-0842f2302b04
+		summarizeBy: none
+		sourceColumn: etablissement_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column annee_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d392990-1952-4379-91e2-1e9392dd39c9
+		summarizeBy: none
+		sourceColumn: annee_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone
+		dataType: string
+		lineageTag: b2cb4103-3a33-463e-869d-1f71914c14d7
+		summarizeBy: none
+		sourceColumn: zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column connexion
+		dataType: string
+		lineageTag: bbbc6f50-a590-4c89-831a-157a1dde85c9
+		summarizeBy: none
+		sourceColumn: connexion
+
+		annotation SummarizationSetBy = Automatic
+
+	column meilleure_couverture
+		dataType: string
+		lineageTag: 6a5e9e5d-8567-4d24-ab4c-fe26d4ae7906
+		summarizeBy: none
+		sourceColumn: meilleure_couverture
+
+		annotation SummarizationSetBy = Automatic
+
+	column etat_connectivite
+		dataType: string
+		lineageTag: 78a53de1-95bf-4cc1-a7f6-7ac316927500
+		summarizeBy: none
+		sourceColumn: etat_connectivite
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_connecte
+		dataType: int64
+		formatString: 0
+		lineageTag: 988798bf-cb19-4dd7-8486-b9348ee3549f
+		summarizeBy: sum
+		sourceColumn: est_connecte
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_non_connecte
+		dataType: int64
+		formatString: 0
+		lineageTag: f1652ba5-592a-4040-993d-eea4c0c41d41
+		summarizeBy: sum
+		sourceColumn: est_non_connecte
+
+		annotation SummarizationSetBy = Automatic
+
+	column a_4g
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d924899-3248-43e0-bbcb-42ef25fca16c
+		summarizeBy: sum
+		sourceColumn: a_4g
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_bonne_connectivite
+		dataType: int64
+		formatString: 0
+		lineageTag: 443ce580-d2d9-428c-a1cf-1d38cb6fe984
+		summarizeBy: sum
+		sourceColumn: est_bonne_connectivite
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_lignes_source
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f0d5738-55a4-46c7-bd7d-56f50068dc2c
+		summarizeBy: sum
+		sourceColumn: nb_lignes_source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_connectivite = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\fact_connectivite.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

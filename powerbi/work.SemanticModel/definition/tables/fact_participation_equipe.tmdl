@@ -1,0 +1,107 @@
+table fact_participation_equipe
+	lineageTag: a2ab920d-0091-47f9-93a8-0bccb6e3111e
+
+	column equipe_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: ee204c78-879a-4f39-92a1-58aec0c48af6
+		summarizeBy: sum
+		sourceColumn: equipe_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column etablissement_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fc7eb40-264a-4d65-9330-f241f1b2f34a
+		summarizeBy: none
+		sourceColumn: etablissement_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column annee_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c86cd14-56e0-4933-aedd-7ce0530f8e3c
+		summarizeBy: none
+		sourceColumn: annee_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_total
+		dataType: double
+		lineageTag: bb9db0b9-c334-41ed-8091-564240b207f9
+		summarizeBy: sum
+		sourceColumn: score_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_total_calcule
+		dataType: double
+		lineageTag: ccd3ab7d-b927-4aff-a766-4650591f6cfb
+		summarizeBy: sum
+		sourceColumn: score_total_calcule
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nb_tasks
+		dataType: int64
+		formatString: 0
+		lineageTag: 40d37f28-bd78-4d80-8226-d45611416c1e
+		summarizeBy: sum
+		sourceColumn: nb_tasks
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_candidats
+		dataType: int64
+		formatString: 0
+		lineageTag: 432050f1-91e9-4ac0-8179-c2abba6db3fa
+		summarizeBy: sum
+		sourceColumn: nb_candidats
+
+		annotation SummarizationSetBy = Automatic
+
+	column tranche_score
+		dataType: string
+		lineageTag: 101ecde5-d0bb-48b5-99c4-c2550deeaff2
+		summarizeBy: none
+		sourceColumn: tranche_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column a_participe
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 84dd73b5-c991-4225-b192-ba100cc20b40
+		summarizeBy: none
+		sourceColumn: a_participe
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_max_possible
+		dataType: double
+		lineageTag: f8d3f413-68ae-4bd8-9563-b7d1c35ee047
+		summarizeBy: sum
+		sourceColumn: score_max_possible
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_participation_equipe = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\fact_participation_equipe.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,73 @@
+{
+  "name": "BEBRAS",
+  "dataColors": ["#1F7A8C", "#E8A33D", "#C8553D", "#12303B", "#7FB3BE", "#8C6A9E", "#5B8C5A", "#B0BEC5"],
+  "foreground": "#12303B",
+  "foregroundNeutralSecondary": "#5B6B70",
+  "foregroundNeutralTertiary": "#8A9A9F",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F3F6F7",
+  "backgroundNeutral": "#E1E8EA",
+  "tableAccent": "#1F7A8C",
+  "good": "#1F7A8C",
+  "neutral": "#E8A33D",
+  "bad": "#C8553D",
+  "maximum": "#1F7A8C",
+  "center": "#F6E7C8",
+  "minimum": "#C8553D",
+  "textClasses": {
+    "callout": { "fontSize": 26, "fontFace": "Segoe UI Semibold", "color": "#12303B" },
+    "title": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#12303B" },
+    "header": { "fontSize": 11, "fontFace": "Segoe UI Semibold", "color": "#12303B" },
+    "label": { "fontSize": 10, "fontFace": "Segoe UI", "color": "#5B6B70" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E1E8EA" } }, "radius": 10 }],
+        "dropShadow": [{ "show": false }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#12303B" } }, "fontSize": 12, "bold": true }],
+        "subTitle": [{ "show": false }],
+        "padding": [{ "top": 10, "bottom": 10, "left": 12, "right": 12 }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F3F6F7" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#E9EEF0" } }, "transparency": 0 }]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [{ "show": false }],
+        "border": [{ "show": false }],
+        "title": [{ "show": false }]
+      }
+    },
+    "card": {
+      "*": {
+        "title": [{ "show": false }],
+        "labels": [{ "color": { "solid": { "color": "#1F7A8C" } }, "fontSize": 26 }],
+        "categoryLabels": [{ "color": { "solid": { "color": "#5B6B70" } }, "fontSize": 11 }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "border": [{ "show": false }],
+        "background": [{ "show": false }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#12303B" } }, "backColor": { "solid": { "color": "#E3EEF0" } }, "bold": true }],
+        "grid": [{ "rowPadding": 3 }]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#12303B" } }, "backColor": { "solid": { "color": "#E3EEF0" } }, "bold": true }],
+        "rowHeaders": [{ "fontColor": { "solid": { "color": "#12303B" } } }]
+      }
+    }
+  }
+}

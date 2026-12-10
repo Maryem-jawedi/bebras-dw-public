@@ -1,0 +1,36 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DossierGold","dim_annee","dim_etablissement","dim_equipe","dim_candidat","dim_task","dim_competence","fact_participation_equipe","fact_resultat_task","fact_competence","fact_connectivite","gold_profil_etablissement","gold_priorite_etablissement","gold_profil_region","gold_qualite_controles","_Mesures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_annee
+ref table dim_etablissement
+ref table dim_equipe
+ref table dim_candidat
+ref table dim_task
+ref table dim_competence
+ref table fact_participation_equipe
+ref table fact_resultat_task
+ref table fact_competence
+ref table fact_connectivite
+ref table gold_profil_etablissement
+ref table gold_priorite_etablissement
+ref table gold_profil_region
+ref table gold_qualite_controles
+ref table gold_cluster_etablissement
+ref table DateTableTemplate_273b80be-5c80-4542-96ea-3482576b2d25
+ref table LocalDateTable_e0468e96-bc30-46fa-a3e6-8ef7a0c47c10
+ref table _Mesures
+
+ref cultureInfo en-GB
+

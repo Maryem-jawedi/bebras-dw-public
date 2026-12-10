@@ -1,0 +1,124 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f43b5603b7651011d2ec",
+  "position": {
+    "x": 1240,
+    "y": 240,
+    "z": 0,
+    "height": 480,
+    "width": 660,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_profil_region"
+                    }
+                  },
+                  "Property": "gouvernorat"
+                }
+              },
+              "queryRef": "gold_profil_region.gouvernorat",
+              "nativeQueryRef": "gouvernorat"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold_profil_region"
+                        }
+                      },
+                      "Property": "pct_bonne_connectivite"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold_profil_region.pct_bonne_connectivite)",
+              "nativeQueryRef": "Somme de pct_bonne_connectivite"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold_profil_region"
+                        }
+                      },
+                      "Property": "score_moyen_equipe"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold_profil_region.score_moyen_equipe)",
+              "nativeQueryRef": "Somme de score_moyen_equipe"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_profil_region"
+                    }
+                  },
+                  "Property": "quadrant"
+                }
+              },
+              "queryRef": "gold_profil_region.quadrant",
+              "nativeQueryRef": "quadrant"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gouvernorats : performance × infrastructure (bas gauche = double faiblesse)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

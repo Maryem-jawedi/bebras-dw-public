@@ -1,0 +1,360 @@
+table gold_profil_etablissement
+	lineageTag: 2508e895-bb63-4246-87f6-fa8a41ebebc3
+
+	column etablissement_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 86147983-df41-4561-b6f6-4015f43e67a1
+		summarizeBy: none
+		sourceColumn: etablissement_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_equipes
+		dataType: int64
+		formatString: 0
+		lineageTag: e7bfc560-e24f-4b9e-bed2-877c2d705b66
+		summarizeBy: sum
+		sourceColumn: nb_equipes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_candidats
+		dataType: int64
+		formatString: 0
+		lineageTag: 90fc964b-c0ff-4a03-bdbd-18cbf9849f93
+		summarizeBy: sum
+		sourceColumn: nb_candidats
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_moyen_equipe
+		dataType: double
+		lineageTag: 9a0d2f59-fad9-4ee1-a190-b423510790ed
+		summarizeBy: sum
+		sourceColumn: score_moyen_equipe
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column taux_reussite
+		dataType: double
+		lineageTag: 68ae1eee-8ce0-4a5d-999d-e2221556ab56
+		summarizeBy: sum
+		sourceColumn: taux_reussite
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_exercices_echoues
+		dataType: double
+		lineageTag: 32aac2ae-8d28-479a-ad61-1695fe2bc665
+		summarizeBy: sum
+		sourceColumn: pct_exercices_echoues
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column indice_ct
+		dataType: double
+		lineageTag: 3d694266-2e17-40ba-a534-464465c5be52
+		summarizeBy: sum
+		sourceColumn: indice_ct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ecart_type_ct
+		dataType: double
+		lineageTag: e378e35f-2beb-4f81-aabd-7ad607d5eaff
+		summarizeBy: sum
+		sourceColumn: ecart_type_ct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column taux_ct_min
+		dataType: double
+		lineageTag: a96bd07a-2e00-48ad-9187-2195f4588847
+		summarizeBy: sum
+		sourceColumn: taux_ct_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column competence_la_plus_faible
+		dataType: string
+		lineageTag: 8495c9f6-81d7-41cc-9ab0-908c68c1a8db
+		summarizeBy: none
+		sourceColumn: competence_la_plus_faible
+
+		annotation SummarizationSetBy = Automatic
+
+	column indice_sr
+		dataType: double
+		lineageTag: 5c0cb8e8-cab4-4a3f-89d5-c4b145408e42
+		summarizeBy: sum
+		sourceColumn: indice_sr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column categorie_sr_la_plus_faible
+		dataType: string
+		lineageTag: f3939a0f-5d72-4d8d-8f62-2bf283aa1522
+		summarizeBy: none
+		sourceColumn: categorie_sr_la_plus_faible
+
+		annotation SummarizationSetBy = Automatic
+
+	column ct_abstraction_and_modeling
+		dataType: double
+		lineageTag: acbef828-a385-4f1e-b82d-4b57f8a142fe
+		summarizeBy: sum
+		sourceColumn: ct_abstraction_and_modeling
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ct_data_management_processing
+		dataType: double
+		lineageTag: 9e3a7c5d-cd82-4204-a5ae-06ed9de102d0
+		summarizeBy: sum
+		sourceColumn: ct_data_management_processing
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ct_data_management_representation
+		dataType: double
+		lineageTag: 28fce703-595b-42b3-87b5-364b76104195
+		summarizeBy: sum
+		sourceColumn: ct_data_management_representation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ct_decomposition
+		dataType: double
+		lineageTag: 01214ad1-20ad-40f5-ad30-5004aba9271c
+		summarizeBy: sum
+		sourceColumn: ct_decomposition
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ct_evaluating
+		dataType: double
+		lineageTag: 49776407-c143-469c-8e53-0af3bd091cc5
+		summarizeBy: sum
+		sourceColumn: ct_evaluating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ct_heuristic_reasoning
+		dataType: double
+		lineageTag: 11643a11-e2b0-4232-8881-1beda22828a5
+		summarizeBy: sum
+		sourceColumn: ct_heuristic_reasoning
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ct_hypothesis_generation
+		dataType: double
+		lineageTag: 4f812004-0928-4a66-8ccc-ee66c086e868
+		summarizeBy: sum
+		sourceColumn: ct_hypothesis_generation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ct_recursive
+		dataType: double
+		lineageTag: 443c7bd8-d410-44b1-84f6-cba81710e4fe
+		summarizeBy: sum
+		sourceColumn: ct_recursive
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ct_reformulating_problem
+		dataType: double
+		lineageTag: bea986b7-ddd9-4497-be30-989f8fe38d7d
+		summarizeBy: sum
+		sourceColumn: ct_reformulating_problem
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sr_data_analysis
+		dataType: double
+		lineageTag: de175800-3bf0-4e2a-afd7-64701ba48f47
+		summarizeBy: sum
+		sourceColumn: sr_data_analysis
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sr_experimental_design
+		dataType: double
+		lineageTag: bf657eda-1abd-4194-a181-337c5b63655a
+		summarizeBy: sum
+		sourceColumn: sr_experimental_design
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sr_hypothetico_deductive_reasoning
+		dataType: double
+		lineageTag: 9f342257-ba8f-4851-b8f8-85ef9c01a765
+		summarizeBy: sum
+		sourceColumn: sr_hypothetico_deductive_reasoning
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sr_quantitative
+		dataType: double
+		lineageTag: efe2ee6e-c657-4b86-af00-e250b1f1266f
+		summarizeBy: sum
+		sourceColumn: sr_quantitative
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nom_etablissement
+		dataType: string
+		lineageTag: b44095c8-7622-4af2-b9e9-4c16059653d8
+		summarizeBy: none
+		sourceColumn: nom_etablissement
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_etablissement
+		dataType: string
+		lineageTag: 24d2a480-b2d8-41b4-aaf8-c330abe53b65
+		summarizeBy: none
+		sourceColumn: type_etablissement
+
+		annotation SummarizationSetBy = Automatic
+
+	column gouvernorat
+		dataType: string
+		lineageTag: 63a36eec-6063-4e80-ab29-1c46eb719586
+		summarizeBy: none
+		sourceColumn: gouvernorat
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 7539c7d2-3164-45ea-867c-4b6bb81cc24f
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone
+		dataType: string
+		lineageTag: 0c04deb5-93d2-418b-ae27-4b771ea0431a
+		summarizeBy: none
+		sourceColumn: zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column etat_connectivite
+		dataType: string
+		lineageTag: b935dfa6-7536-4e9f-9c2d-0016ddcf7af7
+		summarizeBy: none
+		sourceColumn: etat_connectivite
+
+		annotation SummarizationSetBy = Automatic
+
+	column meilleure_couverture
+		dataType: string
+		lineageTag: a6d81236-1950-427a-9676-182be7fbff16
+		summarizeBy: none
+		sourceColumn: meilleure_couverture
+
+		annotation SummarizationSetBy = Automatic
+
+	column connexion
+		dataType: string
+		lineageTag: 1e341851-336b-436f-adab-14f76225148a
+		summarizeBy: none
+		sourceColumn: connexion
+
+		annotation SummarizationSetBy = Automatic
+
+	column coef_variation_ct
+		dataType: double
+		lineageTag: 251a6e3d-5669-4dac-8152-91bb1d3195f3
+		summarizeBy: sum
+		sourceColumn: coef_variation_ct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ecart_ct_sr
+		dataType: double
+		lineageTag: da3a8a0a-e3c3-40c3-88b8-0b2763bdf775
+		summarizeBy: sum
+		sourceColumn: ecart_ct_sr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column effectif_fiable
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 699ca669-98f6-49b9-b5a1-40ad31c72068
+		summarizeBy: none
+		sourceColumn: effectif_fiable
+
+		annotation SummarizationSetBy = Automatic
+
+	column profil_desequilibre
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d3fda91d-7ab8-4b5a-8c87-07839548e430
+		summarizeBy: none
+		sourceColumn: profil_desequilibre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_profil_etablissement = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\gold_profil_etablissement.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "33fa362538ab0139cad1",
+  "displayName": "P3 - Exercices",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

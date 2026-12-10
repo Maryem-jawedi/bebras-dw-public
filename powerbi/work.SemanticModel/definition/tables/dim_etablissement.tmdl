@@ -1,0 +1,179 @@
+table dim_etablissement
+	lineageTag: d61b70b7-2f69-49e7-b642-92dcabce7890
+
+	column etablissement_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: fafa5065-540c-4ce0-8dac-850571bd580b
+		summarizeBy: none
+		sourceColumn: etablissement_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column etab_nk
+		dataType: string
+		lineageTag: 34b967ec-56ec-4cb0-bbaf-38fa24812565
+		summarizeBy: none
+		sourceColumn: etab_nk
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_etablissement
+		dataType: string
+		lineageTag: 64be595a-2f4a-454d-a098-5901ea93a995
+		summarizeBy: none
+		sourceColumn: nom_etablissement
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_etablissement
+		dataType: string
+		lineageTag: 82be2f26-83c4-4648-8d00-69aa03658566
+		summarizeBy: none
+		sourceColumn: type_etablissement
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_pilote
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c751c2c7-8dfd-4545-85ab-b8b46f7af51a
+		summarizeBy: none
+		sourceColumn: est_pilote
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville
+		dataType: string
+		lineageTag: 0856c24f-1332-45c2-a65d-f50d4b1c4a35
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column gouvernorat
+		dataType: string
+		lineageTag: 0b4796f5-fb21-4d80-aada-43d49e4c1a16
+		summarizeBy: none
+		sourceColumn: gouvernorat
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: c692e0c2-a2dc-4d55-aa33-1d7ff146f6fc
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column pays
+		dataType: string
+		lineageTag: 04d387cd-b2fa-47a0-b7ce-a443dcce18a6
+		summarizeBy: none
+		sourceColumn: pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_postal
+		dataType: string
+		lineageTag: 058822f7-f78d-45b3-bb59-d5cefd878766
+		summarizeBy: none
+		sourceColumn: code_postal
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		dataCategory: Latitude
+		lineageTag: 14b0bafd-07c7-4cd3-bb0e-bed81931a7ea
+		summarizeBy: average
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		dataCategory: Longitude
+		lineageTag: 023f14e0-ed2d-497f-a604-d1ea79f5e6e5
+		summarizeBy: average
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column zone
+		dataType: string
+		lineageTag: cd3d37dd-396d-4811-88eb-e494f4589760
+		summarizeBy: none
+		sourceColumn: zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column connexion
+		dataType: string
+		lineageTag: ce543d3d-6ba5-40f9-b1aa-3a8b7f836121
+		summarizeBy: none
+		sourceColumn: connexion
+
+		annotation SummarizationSetBy = Automatic
+
+	column meilleure_couverture
+		dataType: string
+		lineageTag: b693058d-8d46-4955-91fe-409f31df5560
+		summarizeBy: none
+		sourceColumn: meilleure_couverture
+
+		annotation SummarizationSetBy = Automatic
+
+	column etat_connectivite
+		dataType: string
+		lineageTag: f650448d-e2b7-4b4c-9398-91fce97603b0
+		summarizeBy: none
+		sourceColumn: etat_connectivite
+
+		annotation SummarizationSetBy = Automatic
+
+	column annee_connectivite
+		dataType: double
+		lineageTag: 903be63a-47a1-4d36-8926-ff94c77e477f
+		summarizeBy: sum
+		sourceColumn: annee_connectivite
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column a_scores
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d060a758-37c7-4a56-8b66-3329116b2484
+		summarizeBy: none
+		sourceColumn: a_scores
+
+		annotation SummarizationSetBy = Automatic
+
+	column a_connectivite
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: af0463b3-51a0-44eb-bb5c-1e55813007a5
+		summarizeBy: none
+		sourceColumn: a_connectivite
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_etablissement = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\dim_etablissement.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

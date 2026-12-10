@@ -1,0 +1,65 @@
+table dim_competence
+	lineageTag: 5668d10f-bc7e-47fc-9308-1af9e3c5ae92
+
+	column competence_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 1946ed3d-dad4-454e-a74f-2c72c16ad5c9
+		summarizeBy: none
+		sourceColumn: competence_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column competence_cle
+		dataType: string
+		lineageTag: 9596e856-ac94-4cdd-bcb9-49a9a8b48008
+		summarizeBy: none
+		sourceColumn: competence_cle
+
+		annotation SummarizationSetBy = Automatic
+
+	column competence
+		dataType: string
+		lineageTag: eec21ede-3dd4-4346-a391-86abe5470c0e
+		summarizeBy: none
+		sourceColumn: competence
+
+		annotation SummarizationSetBy = Automatic
+
+	column categorie_sr
+		dataType: string
+		lineageTag: e5215a4c-a99b-4438-9422-9540c75d240c
+		summarizeBy: none
+		sourceColumn: categorie_sr
+
+		annotation SummarizationSetBy = Automatic
+
+	column sous_competence_sr
+		dataType: string
+		lineageTag: 57fd0343-3cb7-4e93-91f4-c3da13795e47
+		summarizeBy: none
+		sourceColumn: sous_competence_sr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bba3054-d110-4f03-a276-ea710ca1739b
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_competence = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\dim_competence.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

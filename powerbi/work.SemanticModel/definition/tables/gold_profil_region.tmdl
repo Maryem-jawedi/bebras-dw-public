@@ -1,0 +1,125 @@
+table gold_profil_region
+	lineageTag: b9122e9a-a6a8-4666-a1b2-69c998907ca8
+
+	column region
+		dataType: string
+		lineageTag: c49793d4-6c49-4ce7-a3a1-803b8a7dd89b
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column gouvernorat
+		dataType: string
+		lineageTag: 33838002-e018-457a-90ea-70431cb899ed
+		summarizeBy: none
+		sourceColumn: gouvernorat
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_equipes
+		dataType: double
+		lineageTag: ed23b338-bcca-4f8a-a4ea-ef7da9dd9c9d
+		summarizeBy: none
+		sourceColumn: nb_equipes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nb_candidats
+		dataType: double
+		lineageTag: cb8f2c59-5aa9-432a-9ae0-c4d951b27cf3
+		summarizeBy: none
+		sourceColumn: nb_candidats
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_moyen_equipe
+		dataType: double
+		lineageTag: ed7f0eca-0435-423b-879c-6aa17109585c
+		summarizeBy: none
+		sourceColumn: score_moyen_equipe
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nb_etab_releves
+		dataType: int64
+		formatString: 0
+		lineageTag: 528b9d31-ca2d-4fc6-82ac-ce0f11f18c02
+		summarizeBy: none
+		sourceColumn: nb_etab_releves
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_bonne_connectivite
+		dataType: double
+		lineageTag: 88734bb1-5437-4c8b-b17b-8fb04a732b50
+		summarizeBy: none
+		sourceColumn: pct_bonne_connectivite
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_4g
+		dataType: double
+		lineageTag: b672b380-815f-4b37-85e4-25f435a6996a
+		summarizeBy: none
+		sourceColumn: pct_4g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column effectif_fiable
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 14df1ee9-ef3b-41c4-8b44-0cb4f22dcb8b
+		summarizeBy: none
+		sourceColumn: effectif_fiable
+
+		annotation SummarizationSetBy = Automatic
+
+	column faible_performance
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ece64e08-ec2d-4d92-bebb-6957d50462d4
+		summarizeBy: none
+		sourceColumn: faible_performance
+
+		annotation SummarizationSetBy = Automatic
+
+	column faible_infrastructure
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a4e494fa-739c-4bd6-a8f8-fd122b09896c
+		summarizeBy: none
+		sourceColumn: faible_infrastructure
+
+		annotation SummarizationSetBy = Automatic
+
+	column quadrant
+		dataType: string
+		lineageTag: c7115759-7563-4d34-9f2c-f3f0e8f2f688
+		summarizeBy: none
+		sourceColumn: quadrant
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_profil_region = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\gold_profil_region.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

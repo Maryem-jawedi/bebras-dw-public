@@ -1,0 +1,68 @@
+table dim_candidat
+	lineageTag: 9d1cdcdd-cb94-4952-bf04-8221b49cb80d
+
+	column candidat_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d06cb7a-847b-421c-9646-983f0c197084
+		summarizeBy: sum
+		sourceColumn: candidat_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_candidat
+		dataType: string
+		lineageTag: 304dfbf8-443b-4a31-ab37-ddc77f670ffc
+		summarizeBy: none
+		sourceColumn: id_candidat
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipe_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 68b1a7c6-985c-4fb6-9ee8-9b2c05118f5f
+		summarizeBy: sum
+		sourceColumn: equipe_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column etablissement_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: b8174243-3c1e-4e2c-978b-065f675ce23e
+		summarizeBy: none
+		sourceColumn: etablissement_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column a_participe
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 85679049-29f0-4722-9027-70ecceedbb31
+		summarizeBy: none
+		sourceColumn: a_participe
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_tronque
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 25f90d18-eab1-43df-9cef-57cfd19e06c8
+		summarizeBy: none
+		sourceColumn: id_tronque
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_candidat = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\dim_candidat.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

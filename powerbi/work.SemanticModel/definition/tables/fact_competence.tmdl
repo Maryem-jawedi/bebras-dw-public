@@ -1,0 +1,80 @@
+table fact_competence
+	lineageTag: 8b1d239f-ab8a-4018-a92a-1a7e9a45cf47
+
+	column equipe_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 887c3333-c7fd-4a40-a0a8-e90be71877f4
+		summarizeBy: sum
+		sourceColumn: equipe_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column task_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 63d06b39-3634-467c-aaa8-8ff0b2b3f9b2
+		summarizeBy: none
+		sourceColumn: task_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column competence_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: c525a700-d366-4166-8b92-b59e1a0b3589
+		summarizeBy: none
+		sourceColumn: competence_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column points_obtenus
+		dataType: double
+		lineageTag: 9df654ae-4e88-4822-9d70-646817d1e6cb
+		summarizeBy: sum
+		sourceColumn: points_obtenus
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column points_possibles
+		dataType: double
+		lineageTag: 96945ed7-ab32-40ac-891d-dd305a79d9b8
+		summarizeBy: sum
+		sourceColumn: points_possibles
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column etablissement_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: a9e09c9b-e895-49e1-8547-e7d4039d9156
+		summarizeBy: none
+		sourceColumn: etablissement_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column annee_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: d5ecf21d-7f99-4b21-9af6-a399be3166e3
+		summarizeBy: none
+		sourceColumn: annee_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_competence = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierGold & "\fact_competence.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

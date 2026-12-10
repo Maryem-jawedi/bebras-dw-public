@@ -1,0 +1,444 @@
+table _Mesures
+	lineageTag: cad2331c-2da4-5539-8250-36b44987c07d
+
+	measure 'Nb Candidats' =
+			CALCULATE ( SUM ( fact_participation_equipe[nb_candidats] ), fact_participation_equipe[a_participe] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: e15f7562-ee36-5c66-9256-eb525853e2a3
+
+	measure 'Nb Candidats Inscrits' =
+			SUM ( fact_participation_equipe[nb_candidats] )
+		formatString: #,0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 414ac458-d16b-56b8-862d-4154d648d704
+
+	measure 'Nb Equipes' =
+			CALCULATE ( COUNTROWS ( fact_participation_equipe ), fact_participation_equipe[a_participe] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 1a763611-16f9-5910-afcf-3834f5879a72
+
+	measure 'Nb Etablissements Participants' =
+			CALCULATE ( DISTINCTCOUNT ( fact_participation_equipe[etablissement_sk] ), fact_participation_equipe[a_participe] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 63da0f87-c431-58ee-a926-241fd86cc4e1
+
+	measure 'Score Moyen Equipe' =
+			CALCULATE ( AVERAGE ( fact_participation_equipe[score_total] ), fact_participation_equipe[a_participe] = TRUE () )
+		formatString: 0.0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 5763c6ee-311b-50ae-8501-bbdd0aa64184
+
+	measure 'Score Median Equipe' =
+			CALCULATE ( MEDIAN ( fact_participation_equipe[score_total] ), fact_participation_equipe[a_participe] = TRUE () )
+		formatString: 0.0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 25c29fb2-58a9-544d-a49a-00e7d3b356a2
+
+	measure 'Score Max Equipe' =
+			CALCULATE ( MAX ( fact_participation_equipe[score_total] ), fact_participation_equipe[a_participe] = TRUE () )
+		formatString: 0.0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: c5def750-ea17-579e-94db-5afc3f3e097e
+
+	measure 'Score Min Equipe' =
+			CALCULATE ( MIN ( fact_participation_equipe[score_total] ), fact_participation_equipe[a_participe] = TRUE () )
+		formatString: 0.0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 3272f47c-d1a9-586d-9aa2-33be58e9444f
+
+	measure 'Score Moyen National' =
+			CALCULATE ( [Score Moyen Equipe], REMOVEFILTERS ( dim_etablissement ), REMOVEFILTERS ( dim_equipe ) )
+		formatString: 0.0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: a87504d5-f6b3-5f03-ba05-09ed0ad5c50d
+
+	measure 'Ecart Score vs National' =
+			IF ( NOT ISBLANK ( [Score Moyen Equipe] ), [Score Moyen Equipe] - [Score Moyen National] )
+		formatString: 0.0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 9ef963ed-295a-5b73-852c-6a01ee812e69
+
+	/// Établissements « nécessitant un accompagnement » : sous la moyenne nationale de plus de 10 %
+	measure 'Nb Etab Sous Moyenne' =
+			COUNTROWS (
+				FILTER (
+					VALUES ( dim_etablissement[etablissement_sk] ),
+					NOT ISBLANK ( [Score Moyen Equipe] ) && [Score Moyen Equipe] < 0.9 * [Score Moyen National]
+				)
+			)
+		formatString: #,0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 13e95f96-4d5c-510d-a166-1f09981e3764
+
+	/// Pour un visuel « Top N équipes » : filtre du visuel sur Rang Equipe <= 10
+	measure 'Rang Equipe (desc)' =
+			IF (
+				HASONEVALUE ( dim_equipe[id_equipe] ),
+				RANKX ( ALLSELECTED ( dim_equipe[id_equipe] ), [Score Moyen Equipe], , DESC, SKIP )
+			)
+		formatString: #,0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: d280fddd-f32a-5e52-b3ad-444c547ed238
+
+	measure 'Rang Equipe (asc)' =
+			IF (
+				HASONEVALUE ( dim_equipe[id_equipe] ),
+				RANKX (
+					FILTER ( ALLSELECTED ( dim_equipe[id_equipe] ), NOT ISBLANK ( [Score Moyen Equipe] ) ),
+					[Score Moyen Equipe], , ASC, SKIP
+				)
+			)
+		formatString: #,0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 06553ab0-0d6d-56c4-8746-f59711423aab
+
+	/// Tableaux Top 10 / Flop 10 : la mesure est vide hors du top, donc la ligne disparaît du tableau
+	measure 'Score Top 10' =
+			IF ( [Rang Equipe (desc)] <= 10, [Score Moyen Equipe] )
+		formatString: 0.0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 8c9e3649-259a-5355-80d9-e5c323c026b9
+
+	measure 'Score Flop 10' =
+			IF ( [Rang Equipe (asc)] <= 10, [Score Moyen Equipe] )
+		formatString: 0.0
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 9d562966-4d83-52f2-b7b0-f470f087524d
+
+	/// Nom de l'établissement d'une équipe sans relation dim_equipe -> dim_etablissement (qui créerait un chemin ambigu)
+	measure 'Etablissement Equipe' =
+			LOOKUPVALUE (
+				dim_etablissement[nom_etablissement],
+				dim_etablissement[etablissement_sk], SELECTEDVALUE ( dim_equipe[etablissement_sk] )
+			)
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 376553eb-3fec-5806-9b29-a2a14bbb17b0
+
+	/// Nom affiché seulement pour les équipes du top / flop (sinon toutes les équipes apparaîtraient)
+	measure 'Etablissement Top 10' =
+			IF ( NOT ISBLANK ( [Score Top 10] ), [Etablissement Equipe] )
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: 3cda3bcd-6d87-5775-96c4-7dfa33acf772
+
+	measure 'Etablissement Flop 10' =
+			IF ( NOT ISBLANK ( [Score Flop 10] ), [Etablissement Equipe] )
+		displayFolder: 1 Participation (Profil 1)
+		lineageTag: edc7a62e-d476-55ee-876d-467082907b82
+
+	measure 'Score Moyen Exercice' =
+			AVERAGE ( fact_resultat_task[score] )
+		formatString: 0.0
+		displayFolder: 2 Exercices (Profil 3)
+		lineageTag: 22deeb53-f32c-5d3e-9e0c-d1b50e9ec085
+
+	measure 'Taux Reussite' =
+			DIVIDE ( SUM ( fact_resultat_task[score] ), SUM ( fact_resultat_task[score_max] ) )
+		formatString: 0.0%
+		displayFolder: 2 Exercices (Profil 3)
+		lineageTag: a0cbafbf-61dd-5065-bd23-63d77e51668b
+
+	measure 'Taux Reussite National' =
+			CALCULATE ( [Taux Reussite], REMOVEFILTERS ( dim_etablissement ), REMOVEFILTERS ( dim_equipe ) )
+		formatString: 0.0%
+		displayFolder: 2 Exercices (Profil 3)
+		lineageTag: b5d74135-e805-57a0-b5ed-64b6fd7bb42b
+
+	measure 'Ecart Reussite vs National (pts)' =
+			IF ( NOT ISBLANK ( [Taux Reussite] ), 100 * ( [Taux Reussite] - [Taux Reussite National] ) )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 2 Exercices (Profil 3)
+		lineageTag: 97e490ac-7b81-5cfc-ae8c-078552f4140d
+
+	measure '% Reussite Totale' =
+			AVERAGE ( fact_resultat_task[est_reussite_totale] )
+		formatString: 0.0%
+		displayFolder: 2 Exercices (Profil 3)
+		lineageTag: 6d56aa0e-7aab-57e8-a4d6-b086489f3d04
+
+	measure '% Echec' =
+			AVERAGE ( fact_resultat_task[est_echec] )
+		formatString: 0.0%
+		displayFolder: 2 Exercices (Profil 3)
+		lineageTag: e73e5712-c161-5beb-811e-fb35958cd0a2
+
+	/// Difficulté = 1 - taux de réussite (plus lisible pour l'expert pédagogique)
+	measure 'Indice Difficulte' =
+			IF ( NOT ISBLANK ( [Taux Reussite] ), 1 - [Taux Reussite] )
+		formatString: 0.0%
+		displayFolder: 2 Exercices (Profil 3)
+		lineageTag: 305e343b-d141-51b3-9a83-d067ef3a9456
+
+	/// Établissement en difficulté sur l'exercice sélectionné : 15 pts sous le national
+	measure 'Etab En Difficulte' =
+			VAR e = [Ecart Reussite vs National (pts)]
+			RETURN IF ( NOT ISBLANK ( e ), IF ( e <= -15, 1, 0 ) )
+		formatString: #,0
+		displayFolder: 2 Exercices (Profil 3)
+		lineageTag: 4b03da25-5126-5882-a244-b1b7b3c59a23
+
+	measure 'Taux Maitrise' =
+			DIVIDE ( SUM ( fact_competence[points_obtenus] ), SUM ( fact_competence[points_possibles] ) )
+		formatString: 0.0%
+		displayFolder: 3 Competences CT / SR
+		lineageTag: 93b30238-2ea3-5381-aa1d-e913f5748cad
+
+	measure 'Taux Maitrise National' =
+			CALCULATE ( [Taux Maitrise], REMOVEFILTERS ( dim_etablissement ), REMOVEFILTERS ( dim_equipe ) )
+		formatString: 0.0%
+		displayFolder: 3 Competences CT / SR
+		lineageTag: 7c9c0862-e4e6-5756-b964-c66967248e67
+
+	measure 'Ecart Maitrise vs National (pts)' =
+			IF ( NOT ISBLANK ( [Taux Maitrise] ), 100 * ( [Taux Maitrise] - [Taux Maitrise National] ) )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Competences CT / SR
+		lineageTag: 0660f751-b317-5da6-8893-502627c7cb91
+
+	measure 'Rang Competence (1 = moins maitrisee)' =
+			IF (
+				HASONEVALUE ( dim_competence[competence] ),
+				RANKX ( ALLSELECTED ( dim_competence[competence] ), [Taux Maitrise], , ASC, DENSE )
+			)
+		formatString: #,0
+		displayFolder: 3 Competences CT / SR
+		lineageTag: db882fc1-ebef-5419-8b55-000ac40e6e32
+
+	/// À renforcer : maîtrise < 45 % OU 5 pts sous la moyenne nationale de la compétence
+	measure 'Competence A Renforcer' =
+			IF (
+				NOT ISBLANK ( [Taux Maitrise] ),
+				IF ( [Taux Maitrise] < 0.45 || [Ecart Maitrise vs National (pts)] <= -5, "À renforcer", "OK" )
+			)
+		displayFolder: 3 Competences CT / SR
+		lineageTag: 0670e0ea-d11f-50e2-838b-5891e517e1cd
+
+	/// Classe de priorité de l'établissement choisi (carte de la page P2)
+	measure 'Classe Priorite Etab' =
+			SELECTEDVALUE ( gold_priorite_etablissement[classe_priorite], "—" )
+		displayFolder: 3 Competences CT / SR
+		lineageTag: 94f4b217-ac2b-5a71-91c2-3bf528c570e3
+
+	/// Groupe K-Means de l'établissement choisi (carte de la page P2)
+	measure 'Groupe Cluster Etab' =
+			SELECTEDVALUE ( gold_cluster_etablissement[libelle_cluster], "—" )
+		displayFolder: 3 Competences CT / SR
+		lineageTag: 2c620f93-c02f-5887-b000-d50aa27f1fb5
+
+	measure 'Nb Etab Profil Desequilibre' =
+			CALCULATE ( COUNTROWS ( gold_profil_etablissement ), gold_profil_etablissement[profil_desequilibre] = TRUE () )
+		formatString: #,0
+		displayFolder: 3 Competences CT / SR
+		lineageTag: cde676fb-50f8-56a4-8992-2cd2f43b2ee7
+
+	/// « Similaires » = même type d'établissement ET même zone (rurale/urbaine), hors établissement sélectionné
+	measure 'Score Moyen Etab Similaires' =
+			VAR _type = SELECTEDVALUE ( dim_etablissement[type_etablissement] )
+			VAR _zone = SELECTEDVALUE ( dim_etablissement[zone] )
+			VAR _self = SELECTEDVALUE ( dim_etablissement[etablissement_sk] )
+			RETURN
+				CALCULATE (
+					[Score Moyen Equipe],
+					REMOVEFILTERS ( dim_etablissement ),
+					dim_etablissement[type_etablissement] = _type,
+					dim_etablissement[zone] = _zone,
+					dim_etablissement[etablissement_sk] <> _self
+				)
+		formatString: 0.0
+		displayFolder: 4 Etablissements similaires (Profil 2)
+		lineageTag: 144b4d08-d754-5024-ae4c-8be2601dacf3
+
+	measure 'Taux Maitrise Etab Similaires' =
+			VAR _type = SELECTEDVALUE ( dim_etablissement[type_etablissement] )
+			VAR _zone = SELECTEDVALUE ( dim_etablissement[zone] )
+			VAR _self = SELECTEDVALUE ( dim_etablissement[etablissement_sk] )
+			RETURN
+				CALCULATE (
+					[Taux Maitrise],
+					REMOVEFILTERS ( dim_etablissement ),
+					dim_etablissement[type_etablissement] = _type,
+					dim_etablissement[zone] = _zone,
+					dim_etablissement[etablissement_sk] <> _self
+				)
+		formatString: 0.0%
+		displayFolder: 4 Etablissements similaires (Profil 2)
+		lineageTag: dc304d66-30f5-5226-a565-bf7aa6079880
+
+	measure 'Ecart vs Similaires (pts)' =
+			IF ( NOT ISBLANK ( [Taux Maitrise] ), 100 * ( [Taux Maitrise] - [Taux Maitrise Etab Similaires] ) )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4 Etablissements similaires (Profil 2)
+		lineageTag: d1deaa7e-84b7-50ea-99c6-aa4253b99429
+
+	/// fact_connectivite = 1 ligne par établissement et par année de relevé : filtrer l'année (segment dim_annee) pour éviter de compter deux fois les 9 établissements relevés en 2016 ET 2017.
+	measure 'Nb Etab Releves' =
+			DISTINCTCOUNT ( fact_connectivite[etablissement_sk] )
+		formatString: #,0
+		displayFolder: 5 Connectivite (Profil 4)
+		lineageTag: 8330c977-426c-5d37-ba9d-ceca31aa69d5
+
+	measure 'Nb Etab Connectes' =
+			CALCULATE ( DISTINCTCOUNT ( fact_connectivite[etablissement_sk] ), fact_connectivite[est_connecte] = 1 )
+		formatString: #,0
+		displayFolder: 5 Connectivite (Profil 4)
+		lineageTag: 87d47ef1-70db-55e0-a917-6fa26becf6b0
+
+	measure 'Nb Etab Non Connectes' =
+			CALCULATE ( DISTINCTCOUNT ( fact_connectivite[etablissement_sk] ), fact_connectivite[est_non_connecte] = 1 )
+		formatString: #,0
+		displayFolder: 5 Connectivite (Profil 4)
+		lineageTag: fc9a0e2c-c91e-5976-a8db-ddd0b54f7ab8
+
+	measure 'Nb Etab Connexion Inconnue' =
+			[Nb Etab Releves] - [Nb Etab Connectes] - [Nb Etab Non Connectes]
+		formatString: #,0
+		displayFolder: 5 Connectivite (Profil 4)
+		lineageTag: 9f3af420-442f-594d-8591-ebd0b6b75fad
+
+	measure '% Bonne Connectivite' =
+			AVERAGE ( fact_connectivite[est_bonne_connectivite] )
+		formatString: 0.0%
+		displayFolder: 5 Connectivite (Profil 4)
+		lineageTag: 1f6f24a1-d81f-5498-8747-07ae9f9395f8
+
+	measure '% Couverture 4G' =
+			AVERAGE ( fact_connectivite[a_4g] )
+		formatString: 0.0%
+		displayFolder: 5 Connectivite (Profil 4)
+		lineageTag: ab941044-aa9a-55ef-9549-9a7fd7b98fa9
+
+	measure 'Nb Etab Faible Connectivite' =
+			CALCULATE ( DISTINCTCOUNT ( fact_connectivite[etablissement_sk] ), fact_connectivite[est_bonne_connectivite] = 0 )
+		formatString: #,0
+		displayFolder: 5 Connectivite (Profil 4)
+		lineageTag: b78cf1ef-fccc-5601-bdea-697625763ea2
+
+	/// Écart de performance entre établissements bien et mal connectés (dernier état connu, dim_etablissement)
+	measure 'Score Moyen Bonne Connectivite' =
+			CALCULATE ( [Score Moyen Equipe], dim_etablissement[etat_connectivite] = "Bonne" )
+		formatString: 0.0
+		displayFolder: 5 Connectivite (Profil 4)
+		lineageTag: 3912c195-7b55-5f8d-915e-cd803e0ef13a
+
+	measure 'Score Moyen Mauvaise Connectivite' =
+			CALCULATE ( [Score Moyen Equipe], dim_etablissement[etat_connectivite] = "Mauvaise" )
+		formatString: 0.0
+		displayFolder: 5 Connectivite (Profil 4)
+		lineageTag: ec0e7787-5563-5834-9325-c0b94cbc1c52
+
+	measure 'Ecart Score Bonne vs Mauvaise' =
+			[Score Moyen Bonne Connectivite] - [Score Moyen Mauvaise Connectivite]
+		formatString: 0.0
+		displayFolder: 5 Connectivite (Profil 4)
+		lineageTag: 809b1380-d610-5f3a-8314-2f622cd14de5
+
+	measure '% Bonne Connectivite 2016' =
+			CALCULATE ( [% Bonne Connectivite], dim_annee[annee] = 2016 )
+		formatString: 0.0%
+		displayFolder: 6 Comparaison temporelle
+		lineageTag: 6fcc123d-3948-53a9-bf10-305b10e4d111
+
+	measure '% Bonne Connectivite 2017' =
+			CALCULATE ( [% Bonne Connectivite], dim_annee[annee] = 2017 )
+		formatString: 0.0%
+		displayFolder: 6 Comparaison temporelle
+		lineageTag: e0390720-44af-54a6-beaa-442d98fd592f
+
+	measure 'Evolution Bonne Connectivite (pts)' =
+			IF (
+				NOT ISBLANK ( [% Bonne Connectivite 2016] ) && NOT ISBLANK ( [% Bonne Connectivite 2017] ),
+				100 * ( [% Bonne Connectivite 2017] - [% Bonne Connectivite 2016] )
+			)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 6 Comparaison temporelle
+		lineageTag: 5013a8b0-05b3-56f7-93d6-73feada2ed2e
+
+	measure '% Couverture 4G 2016' =
+			CALCULATE ( [% Couverture 4G], dim_annee[annee] = 2016 )
+		formatString: 0.0%
+		displayFolder: 6 Comparaison temporelle
+		lineageTag: 336ba8c8-17bc-5237-8e86-6d0511524c36
+
+	measure '% Couverture 4G 2017' =
+			CALCULATE ( [% Couverture 4G], dim_annee[annee] = 2017 )
+		formatString: 0.0%
+		displayFolder: 6 Comparaison temporelle
+		lineageTag: d499bc7c-949e-5219-987e-64efdec6742c
+
+	measure 'Tendance Region' =
+			VAR d = [Evolution Bonne Connectivite (pts)]
+			RETURN SWITCH ( TRUE (), ISBLANK ( d ), "Non comparable", d > 0, "▲ Progresse", d < 0, "▼ Recule", "= Stable" )
+		displayFolder: 6 Comparaison temporelle
+		lineageTag: efc589a4-4462-5766-a649-3bc0146af349
+
+	/// Établissements suivis les deux années (base honnête de comparaison)
+	measure 'Nb Etab Suivis 2 Annees' =
+			COUNTROWS (
+				FILTER (
+					VALUES ( fact_connectivite[etablissement_sk] ),
+					CALCULATE ( DISTINCTCOUNT ( fact_connectivite[annee_sk] ), REMOVEFILTERS ( dim_annee ) ) = 2
+				)
+			)
+		formatString: #,0
+		displayFolder: 6 Comparaison temporelle
+		lineageTag: 6683db93-81cd-5d8e-a5e4-38de60e65361
+
+	measure 'Indice Priorite Moyen' =
+			AVERAGE ( gold_priorite_etablissement[indice_priorite] )
+		formatString: 0.000
+		displayFolder: 7 Priorites et segmentation (extensions 2 et 3)
+		lineageTag: 1f36cccb-39a7-596f-ab3e-07601723d3a4
+
+	measure 'Nb Etab Classes' =
+			COUNTROWS ( gold_priorite_etablissement )
+		formatString: #,0
+		displayFolder: 7 Priorites et segmentation (extensions 2 et 3)
+		lineageTag: e0f96141-35cb-5f31-bd8e-632267846330
+
+	/// Déséquilibre du profil de compétences (écart-type / moyenne des 9 taux CT)
+	measure 'Coef Variation CT' =
+			AVERAGE ( gold_profil_etablissement[coef_variation_ct] )
+		formatString: 0.000
+		displayFolder: 7 Priorites et segmentation (extensions 2 et 3)
+		lineageTag: 46ec206e-82b1-5894-8953-84291bce3f45
+
+	measure 'Nb Etab Priorite Haute' =
+			CALCULATE ( COUNTROWS ( gold_priorite_etablissement ), gold_priorite_etablissement[classe_priorite] = "1 - Haute" )
+		formatString: #,0
+		displayFolder: 7 Priorites et segmentation (extensions 2 et 3)
+		lineageTag: eaa53d54-23d7-5130-b416-ad5cacf0582a
+
+	measure 'Nb Regles Qualite' =
+			COUNTROWS ( gold_qualite_controles )
+		formatString: #,0
+		displayFolder: 8 Qualite des donnees
+		lineageTag: cd010a08-b831-5e97-8206-efb6b1a87f60
+
+	measure 'Nb Regles KO' =
+			CALCULATE ( COUNTROWS ( gold_qualite_controles ), gold_qualite_controles[statut] = "KO" ) + 0
+		formatString: #,0
+		displayFolder: 8 Qualite des donnees
+		lineageTag: 1e08cf94-a7e5-5ed8-a5f1-e3a688cd6770
+
+	measure '% Regles OK' =
+			DIVIDE ( [Nb Regles Qualite] - [Nb Regles KO], [Nb Regles Qualite] )
+		formatString: 0.0%
+		displayFolder: 8 Qualite des donnees
+		lineageTag: 1d8875eb-a4cb-5237-911b-269f9c205efc
+
+	column Colonne
+		dataType: string
+		isHidden
+		lineageTag: 24631b3d-17dd-5a4d-bc8f-1c7050cf455e
+		summarizeBy: none
+		sourceColumn: Colonne
+
+	partition _Mesures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Colonne = text], {})
+				in
+				    Source
